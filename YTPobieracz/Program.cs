@@ -13,7 +13,27 @@ while (true)
 
     var vid = await youtube.Videos.GetAsync(url);
     string tytul = vid.Title;
+    string autor = vid.Author.ChannelTitle;
 
-    await youtube.Videos.Streams.DownloadAsync(streamInfo, "C:\\Users\\krzys\\Music\\Spotifaj\\songs\\" + tytul + ".mp3");
+    int k = 0;
+    for(int i = 0; i <= autor.Length - 1; i++)
+    {
+        if (autor[i] == tytul[i]) k++;
+    }
+    
+    if(autor.EndsWith(" - Topic"))
+    {
+        autor = autor.Substring(0, autor.Length - 8);
+    }
+
+    if (k == autor.Length){
+        await youtube.Videos.Streams.DownloadAsync(streamInfo, "C:\\Users\\krzys\\Music\\Spotifaj\\songs\\" + tytul + ".mp3");
+    }
+    else
+    {
+        await youtube.Videos.Streams.DownloadAsync(streamInfo, "C:\\Users\\krzys\\Music\\Spotifaj\\songs\\" + autor + " - " + tytul + ".mp3");
+    }
+
+    
 }
 
