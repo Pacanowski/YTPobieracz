@@ -16,10 +16,15 @@ while (true)
     string autor = vid.Author.ChannelTitle;
 
     int k = 0;
-    for(int i = 0; i <= autor.Length - 1; i++)
+
+    if(tytul.Length > autor.Length)
     {
-        if (autor[i] == tytul[i]) k++;
+        for (int i = 0; i <= autor.Length - 1; i++)
+        {
+            if (autor[i] == tytul[i]) k++;
+        }
     }
+  
     
     if(autor.EndsWith(" - Topic"))
     {
